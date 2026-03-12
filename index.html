@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+<meta charset="UTF-8">
+<title>Teste de Perfil DISC</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(120deg,#6c8cff,#9cc2ff);
+display:flex;
+justify-content:center;
+align-items:flex-start;
+min-height:100vh;
+margin:0;
+padding:40px;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:10px;
+width:800px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+}
+
+.question{
+margin-bottom:20px;
+}
+
+button{
+padding:12px 25px;
+font-size:16px;
+background:#6c8cff;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin-top:20px;
+}
+
+.result{
+margin-top:25px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Teste de Perfil Comportamental DISC</h1>
+
+<form id="quiz"></form>
+
+<button onclick="calcular()">Ver resultado</button>
+
+<canvas id="grafico"></canvas>
+
+<div class="result" id="resultado"></div>
+
+</div>
+
+<script>
+
+let perguntas = [
+
+"Em um trabalho em grupo você costuma:",
+"Quando surge um problema você:",
+"O que mais te motiva?",
+"Como as pessoas te descrevem?",
+"Você prefere ambientes:",
+"Quando precisa decidir:",
+"Em conflitos você:",
+"Seu ponto forte:",
+"Você gosta mais de:",
+"Quando trabalha em equipe:",
+"Você costuma:",
+"Seu ritmo de trabalho:",
+"Em reuniões você:",
+"Seu estilo de liderança:",
+"Você valoriza mais:",
+"Em mudanças você:",
+"Seu foco no trabalho:",
+"Você prefere tarefas:",
+"Seu estilo de comunicação:",
+"Seu objetivo principal:"
+
+]
+
+let alternativas = [
+
+["Assumir o controle","Animar o grupo","Ajudar todos","Organizar detalhes"],
+["Resolver rápido","Conversar","Manter calma","Analisar"],
+["Desafios","Reconhecimento","Segurança","Qualidade"],
+["Determinado","Comunicativo","Paciente","Analítico"],
+["Competitivos","Dinâmicos","Tranquilos","Organizados"],
+["Decide rápido","Pergunta opiniões","Pensa no grupo","Analisa dados"],
+["Enfrenta","Conversa","Evita conflito","Analisa situação"],
+["Agilidade","Criatividade","Paciência","Precisão"],
+["Resultados","Pessoas","Estabilidade","Planejamento"],
+["Liderar","Motivar","Apoiar","Organizar"],
+["Tomar iniciativa","Conversar","Ajudar","Planejar"],
+["Rápido","Animado","Constante","Cuidadoso"],
+["Fala bastante","Interage","Escuta","Observa"],
+["Direciona","Motiva","Apoia","Organiza"],
+["Resultados","Relacionamentos","Harmonia","Precisão"],
+["Se adapta rápido","Se anima","Prefere estabilidade","Analisa antes"],
+["Metas","Relacionamentos","Equilíbrio","Qualidade"],
+["Desafiadoras","Criativas","Estáveis","Detalhadas"],
+["Direto","Entusiasmado","Calmo","Cuidadoso"],
+["Vencer desafios","Inspirar pessoas","Manter equilíbrio","Fazer perfeito"]
+
+]
+
+let tipos = ["D","I","S","C"]
+
+let form = document.getElementById("quiz")
+
+perguntas.forEach((p,i)=>{
+
+let div = document.createElement("div")
+div.className="question"
+
+div.innerHTML = "<p>"+(i+1)+". "+p+"</p>"
+
+alternativas[i].forEach((alt,index)=>{
+
+div.innerHTML += `
+<label>
+<input type="radio" name="q${i}" value="${tipos[index]}">
+${alt}
+</label><br>
+`
+
+})
+
+form.appendChild(div)
+
+})
+
+function calcular(){
+
+let respostas = document.querySelectorAll("input:checked")
+
+let score={D:0,I:0,S:0,C:0}
+
+respostas.forEach(r=>{
+score[r.value]++
+})
+
+let perfil = Object.keys(score).reduce((a,b)=>score[a]>score[b]?a:b)
+
+let titulo = {
+
+D:"Perfil Dominante",
+I:"Perfil Influente",
+S:"Perfil Estável",
+C:"Perfil Conforme"
+
+}
+
+let texto = {
+
+D:"Pessoas com perfil dominante são focadas em resultados, gostam de desafios e costumam assumir liderança. São diretas, determinadas e rápidas na tomada de decisão.",
+
+I:"Pessoas com perfil influente são comunicativas, persuasivas e entusiasmadas. Gostam de interagir com outras pessoas e motivar o grupo.",
+
+S:"Pessoas com perfil estável são cooperativas, pacientes e confiáveis. Valorizam harmonia, estabilidade e trabalho em equipe.",
+
+C:"Pessoas com perfil conforme são analíticas, organizadas e detalhistas. Valorizam qualidade, planejamento e precisão nas atividades."
+
+}
+
+document.getElementById("resultado").innerHTML = `
+
+<h2>${titulo[perfil]}</h2>
+
+<p>${texto[perfil]}</p>
+
+`
+
+new Chart(document.getElementById("grafico"),{
+
+type:"radar",
+
+data:{
+labels:["Dominante","Influente","Estável","Conforme"],
+datasets:[{
+data:[score.D,score.I,score.S,score.C]
+}]
+}
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
